@@ -1,0 +1,70 @@
+{
+  "arithmetic": "ZERO_FP_EXACT_INTEGER_AND_RATIONAL",
+  "authority": "NONE",
+  "committed_final": "0x0100",
+  "gate": "KY_ROX_FIKSPUNKT_v0.2",
+  "ledger": [
+    {
+      "code": "0x3C",
+      "committed": "0x0100",
+      "drift": "1/4",
+      "head": "21628d3ecd30b2ff",
+      "hold": "0x0140",
+      "seq": 1,
+      "verdict": "HOLD"
+    },
+    {
+      "code": "0xA5",
+      "committed": "0x0100",
+      "drift": "1/8",
+      "head": "a6abde596b200aa3",
+      "hold": "0x0120",
+      "seq": 2,
+      "verdict": "OPEN"
+    },
+    {
+      "code": "0x3C",
+      "committed": "0x0100",
+      "drift": "1/32",
+      "head": "5dbd10cb4ee83f4b",
+      "hold": "0x0108",
+      "seq": 3,
+      "verdict": "HOLD"
+    },
+    {
+      "code": "0x5A",
+      "committed": "0x0100",
+      "drift": "5/4",
+      "head": "e1c2b7e3b79f5fbc",
+      "hold": "0x0240",
+      "seq": 4,
+      "verdict": "TRAP"
+    },
+    {
+      "code": "0x00",
+      "committed": "0x0100",
+      "drift": "0/1",
+      "head": "4de43545d455a915",
+      "hold": "0x0240",
+      "seq": 5,
+      "verdict": "KILL"
+    }
+  ],
+  "shadow_trap": [
+    "0x0380"
+  ],
+  "verdicts": [
+    "HOLD",
+    "OPEN",
+    "HOLD",
+    "TRAP",
+    "KILL"
+  ],
+  "xor_3d_max_abs_residual": 0,
+  "xor_3d_weights": [
+    0,
+    1,
+    1,
+    -2
+  ]
+}

@@ -41,6 +41,7 @@ MICROTESTS = (
     ("mpolynomial_1wl_molecular_gate_v0_1", "mpolynomial_1wl_molecular_gate.py", "test_mpolynomial_1wl_molecular_gate.py"),
     ("pwr2_scrambling_collective_gate_v0_1", "pwr2_scrambling_collective_gate.py", "test_pwr2_scrambling_collective_gate.py"),
     ("sosionomos_xor_rox_gate_v0_1", "sosionomos_xor_rox_gate.py", "test_sosionomos_xor_rox_gate.py"),
+    ("fikspunkt_xor_rox_v0_2", "fikspunkt_xor_rox.py", "test_fikspunkt_xor_rox.py"),
 )
 
 
