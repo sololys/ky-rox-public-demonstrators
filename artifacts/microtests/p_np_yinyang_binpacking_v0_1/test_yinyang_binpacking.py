@@ -28,19 +28,19 @@ class YinYangBinPackingMicrotest(unittest.TestCase):
         breach = dict(FIXTURE, item_count=3, claimed_total=12)
         res = evaluate_binpacking_candidate(breach)
         self.assertEqual(res.status, "KILL")
-        self.assertEqual(res.route_directory, "03_KILL_ARKIV/")
+        self.assertEqual(res.route_directory, "QUARANTINE_KILL/")
 
     def test_04_claimed_total_contradiction_routes_to_kill(self) -> None:
         contradiction = dict(FIXTURE, claimed_total=7)
         res = evaluate_binpacking_candidate(contradiction)
         self.assertEqual(res.status, "KILL")
-        self.assertEqual(res.route_directory, "03_KILL_ARKIV/")
+        self.assertEqual(res.route_directory, "QUARANTINE_KILL/")
 
     def test_05_duplicate_item_routes_to_kill(self) -> None:
         dup = dict(FIXTURE, duplicate_flag=True)
         res = evaluate_binpacking_candidate(dup)
         self.assertEqual(res.status, "KILL")
-        self.assertEqual(res.route_directory, "03_KILL_ARKIV/")
+        self.assertEqual(res.route_directory, "QUARANTINE_KILL/")
 
     def test_06_witness_hashes_are_distinct_and_authority_is_none(self) -> None:
         res = evaluate_binpacking_candidate(FIXTURE)

@@ -69,7 +69,7 @@ def evaluate_binpacking_candidate(fixture: dict[str, Any]) -> YinYangVerdict:
     if duplicate_flag or computed_total != claimed_total or computed_total > capacity * bin_limit_b:
         status = "KILL"
         m_status = "KILL"
-        route = "03_KILL_ARKIV/"
+        route = "QUARANTINE_KILL/"
     elif not complete_flag:
         status = "HOLD"
         m_status = "HOLD"
