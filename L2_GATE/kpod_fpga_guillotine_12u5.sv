@@ -47,8 +47,10 @@ module kpod_fpga_guillotine_12u5 #(
     output logic [15:0] voltage_mv_out = 16'd0         // 5000 mV (5.00 V DC) or 0 mV (0.00 V DC)
 );
 `ifndef SYNTHESIS
+    `ifndef YOSYS
     timeunit 1ns;
     timeprecision 1ps;
+    `endif
 `endif
 
     // 1. D1 Reversible RFM/IKS XOR Involution Check: (m ^ k) ^ k == m
