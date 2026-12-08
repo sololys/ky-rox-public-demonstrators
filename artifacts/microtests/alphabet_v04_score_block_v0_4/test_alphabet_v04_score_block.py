@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests (6/6 PASS, 0 float) for Alphabet-Creative-Core v0.4 Score-Block Gate."""
+"""Unit tests (7/7 PASS, 0 float) for Alphabet-Creative-Core v0.4 Score-Block Gate."""
 
 from __future__ import annotations
 
@@ -128,6 +128,26 @@ class TestAlphabetV04ScoreBlock(unittest.TestCase):
                     self.fail(f"Float literal in {fname}")
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == fl_name:
                     self.fail(f"Float call in {fname}")
+
+    def test_07_canonical_ascii_rejects_margin_steganography_and_missing_witness(self) -> None:
+        asc = block_to_ascii(_sample_block())
+        self.assertEqual(len(asc), 439)
+        lines = asc.splitlines()
+        # Inject hidden steganographic text inside right-hand margin padding while preserving 54-col border
+        row2 = lines[2]
+        tampered_margin = row2[:46] + "HIDE" + row2[50:]
+        self.assertEqual(len(tampered_margin), 54)
+        bad_steg = "\n".join([lines[0], lines[1], tampered_margin, *lines[3:]])
+        with self.assertRaises(ValueError):
+            ascii_to_block(bad_steg)
+        # Missing witness field W=0x in RTL row
+        bad_missing_wit = asc.replace("W=0x91", "      ")
+        with self.assertRaises(ValueError):
+            ascii_to_block(bad_missing_wit)
+        # Swapped LTR and RTL rows
+        bad_swapped = "\n".join([lines[0], lines[1], lines[2], lines[3], lines[5], lines[4], lines[6], lines[7]])
+        with self.assertRaises(ValueError):
+            ascii_to_block(bad_swapped)
 
 
 if __name__ == "__main__":
