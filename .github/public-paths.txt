@@ -79,6 +79,11 @@ LICENSE
 Makefile
 NOTICE
 README.md
+artifacts/microtests/alphabet_v04_score_block_v0_4/CHECKSUMS.sha256
+artifacts/microtests/alphabet_v04_score_block_v0_4/EXPECTED_OUTPUT.txt
+artifacts/microtests/alphabet_v04_score_block_v0_4/SURFACE.md
+artifacts/microtests/alphabet_v04_score_block_v0_4/alphabet_v04_score_block.py
+artifacts/microtests/alphabet_v04_score_block_v0_4/test_alphabet_v04_score_block.py
 artifacts/microtests/euclidean_phase_cone_isac_v0_1/CHECKSUMS.sha256
 artifacts/microtests/euclidean_phase_cone_isac_v0_1/EXPECTED_OUTPUT.txt
 artifacts/microtests/euclidean_phase_cone_isac_v0_1/FIXTURE.json

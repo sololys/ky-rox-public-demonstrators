@@ -76,6 +76,13 @@ MICROTESTS = (
         "fikspunkt_xor_rox.py",
         "test_fikspunkt_xor_rox.py",
     ),
+    (
+        "9. ALFABET v0.4",
+        "Alphabet-Creative-Core 6-Layer Score-Block",
+        "alphabet_v04_score_block_v0_4",
+        "alphabet_v04_score_block.py",
+        "test_alphabet_v04_score_block.py",
+    ),
 )
 
 
@@ -146,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         check=True,
     )
     total_suites += 1
-    print(f"  [PASS 6/6] {'9. HORISONT I':<14} :: {'Staggered-PRF Fine-Wilf SDR Gate v0.1':<38} (SHA-256 OK)")
+    print(f"  [PASS 6/6] {'10. HORISONT I':<14} :: {'Staggered-PRF Fine-Wilf SDR Gate v0.1':<38} (SHA-256 OK)")
 
     subprocess.run(
         [sys.executable, str(ROOT / "monoliths" / "spec412_415_domain_gates.py")],
@@ -155,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
         check=True,
     )
     total_suites += 1
-    print(f"  [PASS 6/6] {'10. SPEC-412..415':<14} :: {'Forlik / Orbital / Radar / K-POD v2.0':<38} (SHA-256 OK)")
+    print(f"  [PASS 6/6] {'11. SPEC-412..415':<14} :: {'Forlik / Orbital / Radar / K-POD v2.0':<38} (SHA-256 OK)")
 
     subprocess.run(
         [sys.executable, "-m", "unittest", "L1_LAW/test_ky_v15_clean_parser.py"],
@@ -164,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         check=True,
     )
     total_suites += 1
-    print(f"  [PASS 6/6] {'11. KY v1.5':<14} :: {'KY Realization Grammar v1.5 (exact Z)':<38} (L1_LAW OK)")
+    print(f"  [PASS 6/6] {'12. KY v1.5':<14} :: {'KY Realization Grammar v1.5 (exact Z)':<38} (L1_LAW OK)")
 
     print("-" * 78)
     surface_res = subprocess.run(

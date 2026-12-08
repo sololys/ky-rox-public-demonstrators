@@ -1,0 +1,8 @@
+ALPHABET_V04_SCORE_BLOCK_GATE // 0_FLOAT_BIJECTION_AND_BARLINE_TRACE
+WIRE32_ASCII_ROUNDTRIP_XOR = 0
+BAR_01_BOOT_HOLD                     | verdict=0x3C | bus=   0mV | coils=[0, 0] | witness=0b437823b99d209c
+BAR_02_AUTHORIZED_NC_SPLIT           | verdict=0xA5 | bus=5000mV | coils=[0, 5000] | witness=368505edff3691be
+BAR_03_EXPIRED_WITNESS_HOLD          | verdict=0x3C | bus=   0mV | coils=[0, 0] | witness=c985ad1b32d6568b
+BAR_04_REPLAY_WAL_TRAP               | verdict=0x5A | bus=   0mV | coils=[0, 0] | witness=8eb7ad46b58dbb06
+BAR_05_HOLD_PLUS_WRONG_TARGET_KILL   | verdict=0x00 | bus=   0mV | coils=[0, 0] | witness=896f48365e507ff6
+FINAL_CHAIN_SHA256 = 896f48365e507ff6e09f8fc49b6bc9d01bf30aa51ae2d0fe128ec56fd2711705

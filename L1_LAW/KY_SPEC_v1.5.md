@@ -119,3 +119,17 @@ To prevent interpretive drift across specifications, tests, and generated artifa
 | **Standalone Hashchain as WORM** | Software hash chain $\neq$ physical WORM | `KILL` | **Registry A (Formal Core):** Hash chains detect tampering only under external anchor or physical WORM storage. |
 | **Global Banach Contraction** | Continuum contraction claim | `HOLD` | **Registry C (Research Hypothesis):** Finite audits do not prove global continuum contraction. |
 | **CDC Complexity Equivalence** | $\mathrm{P} = \mathrm{NP}$ collapse claim | `HOLD` | **Registry C (Research Hypothesis):** Execution restriction policy, not algorithmic complexity collapse. |
+
+
+---
+
+## 6. Six-Layer Score-Block Extension (`Alphabet–Creative-Core v0.4` Crosswalk)
+
+While `KY v1.5` governs single-chain transition expressions, **[`artifacts/microtests/alphabet_v04_score_block_v0_4/`](../artifacts/microtests/alphabet_v04_score_block_v0_4/SURFACE.md)** (and its 5-substrate C11 / `#![no_std]` Rust / `iCE40UP5K-SG48` silicon companion in **[`sololys/carbon-bench/48_alphabet_v04_score_block_c11_rust_rtl`](https://github.com/sololys/carbon-bench/tree/main/48_alphabet_v04_score_block_c11_rust_rtl)**) packs six orthogonal realization layers into a lossless `32-byte <-> 7-bit ASCII` Hangul-style block synchronized across polyphonic integer barlines `||`:
+
+1. **`ISO` (`6 B` stem + `target_id` + `op_code` + `NC/NO` coil polarity):** Rejects post-`NUL` steganography and separates logical `OPEN (0xA5)` from physical fail-safe coil de-energization (`NC CLOSE -> 0 mV`).
+2. **`SEMANTIC` (closed 4-bit `[DATA | FYS | LOV | SUBJ]` radicals):** Eliminates ambiguous platform emojis; `[SUBJ]` ($C_{\text{cat}}$) and `[FYS]` forbid commitment without an independent live witness.
+3. **`XOR` (`16`-bit `257:1` resolution guard & $\Delta K \le \tau_K$):** Traps `< 16`-bit premature commitment into `TRAP (0x5A)` (*semantic banding*).
+4. **`PLASMA` (antiparallel `LTR --->` proposer vs. `<--- RTL` 5-tuple witness binding):** Binds `target_id`, `op_code`, `cand_id`, live `wal_tag16`, and integer freshness `k_prop <= k_wit <= k_now`.
+5. **`GRAPH` (`0:RAW -> 1:EST -> 2:STR -> 3:THR -> 4:VIA -> 5:COM` + `# !`):** Enforces single-step adjacency without shortcuts.
+6. **`TIME` (polyphonic barline `||` chord subsumption):** Enforces `KILL (0x00) > TRAP (0x5A) > HOLD (0x3C) > OPEN (0xA5)` across all parallel voices at integer tick $k \in \mathbb{N}_0$.

@@ -15,7 +15,7 @@ Runnable Python microtests (Python 3.10+ Standard Library only) and synthesizabl
 $$\Omega(x, e, r_{\mathrm{hold}}, \tau) = \begin{cases} \mathrm{KILL\_GATE\_CAPTURE}\;(0.00\text{ V}) & \text{if } \Omega_1 \neq \Omega_2 \;\text{(sticky)} \\ \mathrm{KILL}\;(0.00\text{ V}) & \text{if } \Omega_1 = \Omega_2 \land \Delta_K(x) > \tau_K \\ \mathrm{OPEN}\;(5.00\text{ V}) & \text{if } \Omega_1 = \Omega_2 \land \Delta_K(x) \le \tau_K \land e \neq \varnothing \land \mathrm{Zone}(x) = \mathrm{CLEAR} \\ \mathrm{HOLD}\;(0.00\text{ V}, \mathrm{P}_{\mathrm{INT}}) & \text{if } \Omega_1 = \Omega_2 \land \Delta_K(x) \le \tau_K \land (e = \varnothing \lor \mathrm{Zone}(x) = \mathrm{OCCUPIED}) \land r_{\mathrm{hold}} \neq \varnothing \land \tau \le \tau_{\max} \\ \mathrm{HOLD}\;(0.00\text{ V}, \mathrm{P}_{\mathrm{EXT}}, e_{\mathrm{pend}} \leftarrow \varnothing) & \text{if } \Omega_1 = \Omega_2 \land \Delta_K(x) \le \tau_K \land (e = \varnothing \lor \mathrm{Zone}(x) = \mathrm{OCCUPIED}) \land (r_{\mathrm{hold}} = \varnothing \lor \tau > \tau_{\max}) \end{cases}$$
 
 * **Author:** Marius Egerhei Torjusen · Risør, Norway ([ORCID `0009-0006-0431-6637`](https://orcid.org/0009-0006-0431-6637) · Zenodo DOIs [`10.5281/zenodo.18436983`](https://doi.org/10.5281/zenodo.18436983) · [`10.5281/zenodo.22229111`](https://doi.org/10.5281/zenodo.22229111))
-* **Epistemic Boundary (`INSPIRED_BY != IMPLEMENTS != PROVES`):** Bounded `L1` software microtests (`66/66 PASS` across 11 suites — 8 microtests, 2 monolith gates, and `KY v1.5` — plus `10/10 PASS` in `L1_LAW/invariants_pure.py`) and `L1`/`L1.5` C11/QNX/RTL testbenches (`0.00 V DC`, zero physical or operational authority).
+* **Epistemic Boundary (`INSPIRED_BY != IMPLEMENTS != PROVES`):** Bounded `L1` software microtests (`72/72 PASS` across 12 suites — 9 microtests, 2 monolith gates, and `KY v1.5` — plus `10/10 PASS` in `L1_LAW/invariants_pure.py`) and `L1`/`L1.5` C11/QNX/RTL testbenches (`0.00 V DC`, zero physical or operational authority).
 
 ---
 
@@ -26,7 +26,7 @@ $$\Omega(x, e, r_{\mathrm{hold}}, \tau) = \begin{cases} \mathrm{KILL\_GATE\_CAPT
 make
 # -> [HOLD] 0.00 V DC. System is at rest. (exit code 1)
 
-# Full deterministic verification of L1_LAW (10/10), L2_GATE, 8 microtests, and 11 Suites (66/66 PASS):
+# Full deterministic verification of L1_LAW (10/10), L2_GATE, 8 microtests, and 12 Suites (72/72 PASS):
 make verify
 # Or directly:
 python3 run_demo.py
@@ -53,7 +53,7 @@ make qnx_omega64  # Dual-arch QNX 8.0 build (qcc x86_64 + aarch64le, 0 float, -W
 | **[`L1_LAW/`](L1_LAW/)** | Pure mathematical definitions (`KY_ROX_SCOPE_GATE_V0_2`), KY codec & public boundary contracts. Zero I/O. | [`invariants_pure.py`](L1_LAW/invariants_pure.py) (`10/10 PASS`) · [`ky_v15_clean_parser.py`](L1_LAW/ky_v15_clean_parser.py) (`6/6 PASS`, `0 float`) · [`KY_SPEC_v1.5.md`](L1_LAW/KY_SPEC_v1.5.md) · [`ky_parser.py`](L1_LAW/ky_parser.py) · [`PUBLIC_BOUNDARY.md`](L1_LAW/PUBLIC_BOUNDARY.md) · [`STATUS_PUBLIC.md`](L1_LAW/STATUS_PUBLIC.md) · [`SECURITY.md`](L1_LAW/SECURITY.md) |
 | **[`L2_GATE/`](L2_GATE/)** | Consequence gate evaluators ($\Omega \circ \Pi_K$), `133,425 ps` Vektor A light-cone airlock, `SPEC-411` galvanic sluice, C11/QNX 64B SPI HAL, & SystemVerilog RTL gate modules. | [`vektor_a_airlock.sv`](L2_GATE/vektor_a_airlock.sv) · [`vektor_a_gate.h`](L2_GATE/vektor_a_gate.h) · [`spec411_galvanic_gate.sv`](L2_GATE/spec411_galvanic_gate.sv) · [`spec411_gate.h`](L2_GATE/spec411_gate.h) · [`vektor_a_spec411_sluice_top.sv`](L2_GATE/vektor_a_spec411_sluice_top.sv) · [`vektor_a_qnx_resmgr.c`](L2_GATE/vektor_a_qnx_resmgr.c) · [`evaluate_boundaries.py`](L2_GATE/evaluate_boundaries.py) · [`omega_hal_pack.c`](L2_GATE/omega_hal_pack.c) · [`omega_qnx_resmgr.c`](L2_GATE/omega_qnx_resmgr.c) · [`omega_symplectic_watchdog_64b.sv`](L2_GATE/omega_symplectic_watchdog_64b.sv) · [`fpga_capsule_frame_205b_decoder.sv`](L2_GATE/fpga_capsule_frame_205b_decoder.sv) · [`kpod_fpga_guillotine_12u5.sv`](L2_GATE/kpod_fpga_guillotine_12u5.sv) · [`temporal_bifurcation_400c.sv`](L2_GATE/temporal_bifurcation_400c.sv) · [`gothenburg_corridor_rosetta_top.sv`](L2_GATE/gothenburg_corridor_rosetta_top.sv) |
 | **[`L3_WITNESS/`](L3_WITNESS/)** | Append-only SHA-256 hash-chain log ($W^2$). | [`audit_log.jsonl`](L3_WITNESS/audit_log.jsonl) *(software hash chain, not physical WORM)* |
-| **[`artifacts/microtests/`](artifacts/microtests/) & [`monoliths/`](monoliths/)** | Eight Microtest Suites (`8 x 6/6` + `CHECKSUMS.sha256`), Two Horizon/Domain Monoliths (`SPEC-412..415`), & `KY v1.5` (`11 x 6/6 = 66/66 PASS`). | See Section III below |
+| **[`artifacts/microtests/`](artifacts/microtests/) & [`monoliths/`](monoliths/)** | Nine Microtest Suites (`9 x 6/6` + `CHECKSUMS.sha256`), Two Horizon/Domain Monoliths (`SPEC-412..415`), & `KY v1.5` (`12 x 6/6 = 72/72 PASS`). | See Section III below |
 | **[`punkt/contracts/`](punkt/contracts/)** | Claim-level & decision vocabulary contracts (`INSPIRED_BY != IMPLEMENTS != PROVES`). | [`claim-levels.md`](punkt/contracts/claim-levels.md) · [`candidate-not-consequence.md`](punkt/contracts/candidate-not-consequence.md) · [`decision-vocabulary.md`](punkt/contracts/decision-vocabulary.md) |
 | **[`demos/granite-sg48-etor-cascade/`](demos/granite-sg48-etor-cascade/)** | Interactive 3D WebGL demonstrator for the `iCE40UP5K-SG48` E-TOR Cascade (`4 648/5 280 LC`, `26.22 MHz` STA, 242B UART map, `L1.5` model). | [`App.tsx`](demos/granite-sg48-etor-cascade/src/App.tsx) · [`etorProtocol.ts`](demos/granite-sg48-etor-cascade/src/sim/etorProtocol.ts) · [`GraniteViewport.tsx`](demos/granite-sg48-etor-cascade/src/scene/GraniteViewport.tsx) |
 
@@ -70,7 +70,7 @@ For local-first critical infrastructure interlocks (`Infranett` / `KY-ROX`), [`L
 
 ---
 
-## III. Eleven Public Demonstrator Suites (`11 x 6/6 = 66/66 PASS`)
+## III. Twelve Public Demonstrator Suites (`12 x 6/6 = 72/72 PASS`)
 
 Every demonstrator in [`artifacts/microtests/`](artifacts/microtests/) and [`monoliths/`](monoliths/) enforces deterministic execution, unit tests (`6/6 PASS` per suite), and cryptographic integrity:
 
@@ -88,13 +88,15 @@ Every demonstrator in [`artifacts/microtests/`](artifacts/microtests/) and [`mon
 | **10. [KY Realization Grammar v1.5](L1_LAW/KY_SPEC_v1.5.md)** | Clean Causal Parser (`0 float`, `Option A`) | Enforces $\Sigma_{\text{state}}(\bullet) \cap \Sigma_{\text{suffix}}(!) = \varnothing$, strict $D_0 \to D_3$ transition order, `CONSEQUENCE_UNCERTAIN` tether (`BLIND_RETRY` forbidden), and Registry A rejection of bare Unicode or unanchored hash chains. | [`ky_v15_clean_parser.py`](L1_LAW/ky_v15_clean_parser.py) · [`test_ky_v15_clean_parser.py`](L1_LAW/test_ky_v15_clean_parser.py) (**`6/6 PASS`**) |
 | **11. [KY-ROX Fikspunktstykket v0.2](artifacts/microtests/fikspunkt_xor_rox_v0_2/SURFACE.md)** | Fixed-Point & 3D Saddle Gate (`0 float`, `XOR`/`ROX`) | 1-pass 3D integer `XOR` lift $f(a,b) = a + b - 2(a \land b)$ (`w = [0,+1,+1,-2]`, `0` epochs, `0` residual), two-beat `RFM` involution ($q = 1$), isolated `HOLD` integer halving ($q = 1/2$, `committed_state` untouched), `TRAP` isolation, and SHA-256 witness chain. | [`fikspunkt_xor_rox.py`](artifacts/microtests/fikspunkt_xor_rox_v0_2/fikspunkt_xor_rox.py) · [Live Memory Graph](https://memory-graph.com/embed/#files=%7B%22files%22%3A%5B%7B%22name%22%3A%22fikspunkt_xor_rox.py%22%2C%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Fsololys%2Fky-rox-public-demonstrators%2Frefs%2Fheads%2Fmain%2Fartifacts%2Fmicrotests%2Ffikspunkt_xor_rox_v0_2%2Ffikspunkt_xor_rox.py%22%2C%22breakpoints%22%3A%5B138%5D%7D%5D%2C%22active%22%3A%22fikspunkt_xor_rox.py%22%7D&timestep=0.5&play&play_button=continue) (**`6/6 PASS`**) |
 
+| **12. [Alphabet–Creative-Core v0.4 Score-Block](artifacts/microtests/alphabet_v04_score_block_v0_4/SURFACE.md)** | 6-Layer Hangul-Block & Polyphonic Barline (`0 float`, `32 B <-> ASCII`) | Lossless `32 B <-> 7-bit ASCII` bijection (`XOR == 0`, post-`NUL` stego `KILL`), closed 4-bit `[DATA/FYS/LOV/SUBJ]` radicals, 5-tuple `LTR/RTL` witness binding (`target+op -> KILL`, `cand+WAL` replay $\to$ `TRAP 0x5A`, expired age $\to$ `HOLD 0x3C`), `257:1` `< 16`-bit banding `TRAP`, `KILL > TRAP > HOLD > OPEN` chord, and `NC/NO` coil polarity split (`NC CLOSE -> 0 mV` coil). Silicon companion: [`carbon-bench Cell 48`](https://github.com/sololys/carbon-bench/tree/main/48_alphabet_v04_score_block_c11_rust_rtl). | [`alphabet_v04_score_block.py`](artifacts/microtests/alphabet_v04_score_block_v0_4/alphabet_v04_score_block.py) · [`test_alphabet_v04_score_block.py`](artifacts/microtests/alphabet_v04_score_block_v0_4/test_alphabet_v04_score_block.py) (**`6/6 PASS`**) |
+
 ---
 
 ## IV. Claim & Authority Boundary (KY v1.5-MASTER & GKO Lab Note Seksjon 5)
 
 ```text
 PUBLIC_TREE_GATE             = PASS
-MICROTEST_GATE               = PASS (11 suites / 66 unit tests; 8 microtest dirs + L1_LAW + L2_GATE)
+MICROTEST_GATE               = PASS (12 suites / 72 unit tests; 9 microtest dirs + L1_LAW + L2_GATE)
 SCOPE                        = EXACT_CHECKED_TREE_ONLY
 CLAIM_STATUS                 = HOLD (INSPIRED_BY != IMPLEMENTS != PROVES)
 SIMULATION_CLASSIFICATION    = OPEN_AS_SOFTWARE_DEMONSTRATION (0xABCDEF00 — deterministisk demonstrert i simuleringsmotoren)
