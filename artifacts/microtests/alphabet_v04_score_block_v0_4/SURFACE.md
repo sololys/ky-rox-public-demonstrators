@@ -2,7 +2,7 @@
 
 Status: `HOLD`  
 Intended repository path: `artifacts/microtests/alphabet_v04_score_block_v0_4/`  
-5-Substrate Silicon & C11/Rust Companion: [`sololys/carbon-bench/48_alphabet_v04_score_block_c11_rust_rtl`](https://github.com/sololys/carbon-bench/tree/main/48_alphabet_v04_score_block_c11_rust_rtl)
+5-Substrate Silicon & C11/Rust Companion: `carbon-bench/48_alphabet_v04_score_block_c11_rust_rtl` ([`MONOLITH XIII` seal in `monolitt`](https://github.com/sololys/monolitt))
 
 ## Scope
 

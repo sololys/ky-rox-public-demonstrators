@@ -125,7 +125,7 @@ To prevent interpretive drift across specifications, tests, and generated artifa
 
 ## 6. Six-Layer Score-Block Extension (`Alphabet–Creative-Core v0.4` Crosswalk)
 
-While `KY v1.5` governs single-chain transition expressions, **[`artifacts/microtests/alphabet_v04_score_block_v0_4/`](../artifacts/microtests/alphabet_v04_score_block_v0_4/SURFACE.md)** (and its 5-substrate C11 / `#![no_std]` Rust / `iCE40UP5K-SG48` silicon companion in **[`sololys/carbon-bench/48_alphabet_v04_score_block_c11_rust_rtl`](https://github.com/sololys/carbon-bench/tree/main/48_alphabet_v04_score_block_c11_rust_rtl)**) packs six orthogonal realization layers into a lossless `32-byte <-> 7-bit ASCII` Hangul-style block synchronized across polyphonic integer barlines `||`:
+While `KY v1.5` governs single-chain transition expressions, **[`artifacts/microtests/alphabet_v04_score_block_v0_4/`](../artifacts/microtests/alphabet_v04_score_block_v0_4/SURFACE.md)** (and its 5-substrate C11 / `#![no_std]` Rust / `iCE40UP5K-SG48` silicon companion in **`carbon-bench/48_alphabet_v04_score_block_c11_rust_rtl`** ([`MONOLITH XIII` seal in `monolitt`](https://github.com/sololys/monolitt))) packs six orthogonal realization layers into a lossless `32-byte <-> 7-bit ASCII` Hangul-style block synchronized across polyphonic integer barlines `||`:
 
 1. **`ISO` (`6 B` stem + `target_id` + `op_code` + `NC/NO` coil polarity):** Rejects post-`NUL` steganography and separates logical `OPEN (0xA5)` from physical fail-safe coil de-energization (`NC CLOSE -> 0 mV`).
 2. **`SEMANTIC` (closed 4-bit `[DATA | FYS | LOV | SUBJ]` radicals):** Eliminates ambiguous platform emojis; `[SUBJ]` ($C_{\text{cat}}$) and `[FYS]` forbid commitment without an independent live witness.
