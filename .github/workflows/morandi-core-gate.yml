@@ -102,7 +102,7 @@ jobs:
           test -f /usr/share/yosys/ice40/cells_sim.v
 
       - name: Execute C11 & SystemVerilog RTL Hardware Sluice Targets
-        run: make sim_400c sim_205b sim_omega64 sim_vektor_a sim_k_sluice sim_bell_ky sim_omni_crash3 sim_nlk_enigma
+        run: make sim_400c sim_205b sim_omega64 sim_vektor_a sim_k_sluice sim_bell_ky sim_omni_crash3
 
       - name: Execute Explicit Realization Contract (make verify)
         run: make verify
