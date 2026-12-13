@@ -172,13 +172,6 @@ class SosionomosXorRoxGate:
         actor = self.actors[c.actor_id]
         chash = c.cand_hash(actor.prev_hash)
 
-        if actor.pressure() >= RHO_KILL or actor.trapped:
-            actor.trapped = True
-            seal = rox64(c.phase_word, int(chash[:16], 16), rot=17)
-            self.shadow_dag.setdefault(c.actor_id, []).append({"hash": chash, "seal": seal})
-            self._witness(c.actor_id, chash, Decision.TRAP, eval_tick, seal)
-            return Decision.TRAP, {"ack_shadow": True, "public": False}
-
         if not valid_state_xor(c.state_byte) or c.state_byte != STATE_CANDIDATE:
             actor.kill_count += 1
             self._witness(c.actor_id, chash, Decision.KILL, eval_tick, 0)
@@ -194,16 +187,23 @@ class SosionomosXorRoxGate:
             self._witness(c.actor_id, chash, Decision.KILL, eval_tick, 0)
             return Decision.KILL, {"reason": "ANCHOR_INVALID"}
 
-        if c.sequence != actor.seq_last + 1:
-            actor.kill_count += 1
-            self._witness(c.actor_id, chash, Decision.KILL, eval_tick, 0)
-            return Decision.KILL, {"reason": "SEQUENCE_INVALID"}
-
         req = delay_ticks(c.excitation)
         if req is None:
             actor.kill_count += 1
             self._witness(c.actor_id, chash, Decision.KILL, eval_tick, 0)
             return Decision.KILL, {"reason": "EXCITATION_OVER_MAX"}
+
+        if actor.pressure() >= RHO_KILL or actor.trapped:
+            actor.trapped = True
+            seal = rox64(c.phase_word, int(chash[:16], 16), rot=17)
+            self.shadow_dag.setdefault(c.actor_id, []).append({"hash": chash, "seal": seal})
+            self._witness(c.actor_id, chash, Decision.TRAP, eval_tick, seal)
+            return Decision.TRAP, {"ack_shadow": True, "public": False}
+
+        if c.sequence != actor.seq_last + 1:
+            actor.kill_count += 1
+            self._witness(c.actor_id, chash, Decision.KILL, eval_tick, 0)
+            return Decision.KILL, {"reason": "SEQUENCE_INVALID"}
 
         if (eval_tick - c.created_tick) < req:
             self._witness(c.actor_id, chash, Decision.HOLD, eval_tick, 0)

@@ -70,6 +70,26 @@ class TestSosionomosXorRoxMicrotest(unittest.TestCase):
         self.assertEqual(d_bot, Decision.TRAP)
         self.assertFalse(info_bot["public"])
 
+        d_bot2, info_bot2 = g.admit(Candidate("bot", "spam2", g.genesis, 2, 10, 5, 1), 1)
+        self.assertEqual(d_bot2, Decision.TRAP)
+        self.assertFalse(info_bot2["public"])
+
+        d_prov, info_prov = g.admit(Candidate("bot", "forged", "0" * 64, 2, 10, 5, 2), 2)
+        self.assertEqual(d_prov, Decision.KILL)
+        self.assertEqual(info_prov["reason"], "ANCHOR_INVALID")
+
+        d_mask, info_mask = g.admit(
+            Candidate("bot", "bad_mask", g.genesis, 2, 10, 5, 3, mask_out=0x1111, mask_back=0x1112), 3
+        )
+        self.assertEqual(d_mask, Decision.KILL)
+        self.assertEqual(info_mask["reason"], "MASK_MUTATED")
+
+        d_st, info_st = g.admit(
+            Candidate("bot", "bad_state", g.genesis, 2, 10, 5, 4, state_byte=STATE_BOTH), 4
+        )
+        self.assertEqual(d_st, Decision.KILL)
+        self.assertEqual(info_st["reason"], "INVALID_STATE_SUPERPOSITION")
+
         g.bootstrap("alice")
         d1, info1 = g.admit(Candidate("alice", "root", g.genesis, 1, 10, 5, 0), 0)
         self.assertEqual(d1, Decision.OPEN)
