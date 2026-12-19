@@ -2,7 +2,7 @@
 # Default target is FAIL-CLOSED (0.00 V DC). Explicit verification is mandatory.
 
 .DEFAULT_GOAL := hold
-.PHONY: hold verify sim_400c sim_205b sim_omega64 qnx_omega64 sim_vektor_a qnx_vektor_a sim_k_sluice sim_bell_ky sim_omni_crash3
+.PHONY: hold verify sim_400c sim_205b sim_omega64 qnx_omega64 sim_vektor_a qnx_vektor_a sim_k_sluice sim_bell_ky sim_omni_crash3 sim_bind_xx
 
 hold:
 	@echo "[HOLD] 0.00 V DC. System is at rest. Run 'make verify' to execute L1-L3 proof chains and all 12 Demonstrator Suites (72/72 PASS)."
@@ -73,6 +73,11 @@ sim_omni_crash3:
 	@iverilog -g2012 -Wall -o /tmp/ky_rox_tb_omni_crash3.vvp L2_GATE/omni_crash3_sluice.sv L2_GATE/tb_omni_crash3_sluice.sv
 	@vvp -N /tmp/ky_rox_tb_omni_crash3.vvp
 	@rm -f /tmp/ky_rox_tb_omni_crash3.vvp
+
+sim_bind_xx:
+	@gcc -std=c11 -O2 -mgeneral-regs-only -Wall -Wextra -Werror -pedantic -o /tmp/ky_rox_test_bind_xx L2_GATE/verify_bind_xx_praesens_non_generatur.c
+	@/tmp/ky_rox_test_bind_xx
+	@rm -f /tmp/ky_rox_test_bind_xx
 
 verify:
 	@python3 -m unittest -q L1_LAW/invariants_pure.py
